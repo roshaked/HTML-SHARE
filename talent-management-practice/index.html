@@ -116,6 +116,25 @@ const rawQuestions=[
 ['tech','בעת הרחבת תוכנית הדרכה מבוססת AI, מהו עיקרון שימוש אחראי?',['בדיקת הטיות, הגנה על פרטיות ופיקוח אנושי','מסירת כל נתון אישי ללא בקרה','הסתמכות על המלצת המערכת ללא בדיקה','הסתרת אופן השימוש בכלי'],'המצגת מדגישה ממשל ופיקוח אנושי בשלב הרחבה ושימור.','f','16'],
 ['tech','איזה מן הבאים אינו יתרון המופיע במצגת ללמידה משולבת טכנולוגיה?',['ביטול מוחלט של הצורך במשמעת עצמית','גמישות בזמן ובמקום','קצב למידה אישי','מעקב אחר התקדמות'],'המצגת דווקא מציינת צורך בהנעה ובמשמעת עצמית כחיסרון אפשרי.','f','5']
 ];
+// Keep distractors plausible and varied in length so wording length does not reveal the answer.
+const balancedDistractors={
+  2:[1,'די בביצוע המצוין כיום כדי לסווג אותה ככישרון קריטי, ללא בדיקת פוטנציאל'],
+  6:[1,'איתור עובדים בעלי ביצוע גבוה וקידומם, בלי להגדיר כישרון או להעריכו'],
+  10:[1,'שינון שלבי הנוהל והסברם בקול רם'],
+  20:[1,'מחסור בציוד עבודה חיוני, אף שהעובד יודע לבצע את המשימה'],
+  22:[2,'מיפוי המטלות והכישורים הנדרשים לתפקיד מסוים בצוות העבודה'],
+  26:[2,'רשימה מפורטת של התכנים שיועברו והזמן שיוקצה לכל חלק'],
+  28:[1,'תנאי הביצוע שנקבעו'],
+  29:[1,'לאחר ההדרכה הנציג יכיר את נוהל השירות ויבין את חשיבותו לעבודה'],
+  33:[1,'השיטה המועדפת על המדריך, גם אם אינה מתאימה ללומדים'],
+  40:[2,'שביעות רצון המשתתפים מוכיחה שכל השיפור נגרם רק מההדרכה'],
+  43:[1,'רק בסיום ההדרכה, כשהמשתתפים ממלאים שאלון שביעות רצון'],
+  45:[2,'כלי לחישוב ההחזר הכספי של הדרכה באמצעות השוואת עלויות ותועלות'],
+  48:[1,'פרסום אוטומטי של התכנים בלי בדיקת התאמתם בידי מומחה תוכן'],
+  50:[3,'הסתמכות מלאה על המלצות המערכת בלי לבדוק הטיות וסיכוני פרטיות'],
+  51:[1,'גמישות ללמוד בזמן ובמקום המתאימים לעובד לאורך יום העבודה']
+};
+for(const [id,[option,text]] of Object.entries(balancedDistractors))rawQuestions[Number(id)-1][2][option]=text;
 const questions=rawQuestions.map((q,i)=>{const offset=i%4;const opts=q[2].map((_,j)=>q[2][(j-offset+4)%4]);return{id:i+1,topic:q[0],prompt:q[1],options:opts,answer:offset,why:q[3],src:q[4],slides:q[5]}});
 const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const topicName=id=>topics.find(t=>t.id===id)?.title||id;const sourceLink=(src,slides,label='פתיחת מצגת המקור')=>`<a href="${sources[src].url}" target="_blank" rel="noopener">${label} · שקופיות ${esc(slides)}</a>`;
 let saved={};try{saved=JSON.parse(localStorage.getItem('talentPracticeAnswers')||'{}')}catch{};let activeView='dashboard',mode='bank',filter='all',termFilter='all',sessionIds=[],sessionAnswers={},examDone=false,query='';
